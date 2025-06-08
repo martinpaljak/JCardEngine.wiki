@@ -12,4 +12,4 @@ Things to fix:
 - bring in memory type flexibility from latest runtime specs (transient keys, curve templates)
   - https://github.com/simonratner/jcardsim/commit/4aedea69de9355e20313c72abf6bb0fdf754628a
 - clearly separate the "interfacing" parts (virtual readers, javax.smartcardio)
-- add documentation for remote socket-based jcardsim usage allowing multiple simulated cards on a single machine
+  - add documentation for remote socket-based jcardsim usage allowing multiple simulated cards on a single machine
