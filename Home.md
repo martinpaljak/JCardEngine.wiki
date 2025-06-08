@@ -29,12 +29,13 @@ jcardsim does not implement JavaCard API in 100% vanilla Java. Instead, it relie
 
 This assures that the interface fields (constants etc) are copied verbatim, but still requires substantial mirroring of the source and manual coupling on code level.
 
-Actual crypto (that normally is selectively implemented by JavaCard platform) is implemented with the help of BouncyCastle Java provider.
+The proxy classes do the minimal scaffolding necessary (with many crypto objects it is neatly just returning the necessary implementations from `getInstance(...)` that return actual implementation classes. Actual crypto (that normally is selectively implemented by JavaCard platform) is implemented with the help of BouncyCastle Java provider.
 
 ## JVM lifetime
 Both Oracle's simulator and standard jcardsim assume that "card lifetime" is "process lifetime" - if the process dies, the card state is destroyed and a new simulator process (or simulator instance, in case of jcardsim) starts with a fresh and clean card.
 
 There is code in jcardsim that supposedly allow to persist card state to a file, with the help of [kryo](https://github.com/EsotericSoftware/kryo), so a card state could be "shelved" much like a physical card.
+
 
 ## Interfacing with the simulator
 - "proprietary" class
