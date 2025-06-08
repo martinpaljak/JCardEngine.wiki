@@ -3,6 +3,9 @@
 - `git clone --recursive https://github.com/martinpaljak/jcardsim`
 - `cd jcardsim && ./mvnw initialize && ./mvnw verify`
 
+> [!NOTE]
+> the main branch is `fork`, snapshots are built and PR-s should be made against `next` branch.
+
 ## Maven coordinates
 ```xml
 <repositories>
@@ -43,4 +46,15 @@ There is code in jcardsim that supposedly allow to persist card state to a file,
 - BixV/vsmartcard "servers"
 
 
+# Oracle vs jcardsim
+| | jcardsim | Oracle |
+|:------|:-----|:-----|
+| GlobalPlatform support | N/A | yes (2.3) |
+| JavaCard API | 3.0.5 (sort of) | 3.2 |
+| PC/SC interface | vsmartcard | yes, on Linux |
+| javax.smartcardio | yes | yes |
+| open source | yes | no |
+| code coverage for applets | yes, jacoco | ... tbd ? |
+
+ 
 
