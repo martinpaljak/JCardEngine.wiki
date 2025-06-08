@@ -1,0 +1,45 @@
+# Getting the source and building
+- JDK 8, 11 or 17
+- `git clone --recursive https://github.com/martinpaljak/jcardsim`
+- `cd jcardsim && ./mvnw initialize && ./mvnw verify`
+
+## Maven coordinates
+```xml
+<repositories>
+    <repository>
+        <id>javacard-pro</id>
+        <url>https://mvn.javacard.pro/maven/</url>
+    </repository>
+    <!-- for SNAPSHOT version -->
+     <repository>
+         <id>javacard-pro-snapshots</id>
+         <url>https://mvn.javacard.pro/maven/SNAPSHOTS/</url>  
+     </repository>
+</repositories>
+
+<dependency>
+    <groupId>com.github.martinpaljak</groupId>
+    <artifactId>jcardsim</artifactId>
+    <version>25.06.XX</version>
+</dependency>
+```
+
+# Modus Operandi
+jcardsim does not implement JavaCard API in 100% vanilla Java. Instead, it relies heavily on the [ASM bytecode manipulation library](https://asm.ow2.io) to inject the proxy classes (that resemble JavaCard SDK API by shape) into the vanilla SDK API classes during compile time (Maven's [`process-classes`](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html#Lifecycle_Reference) lifecycle), based on a manual mapping as defined by the [processing tool](https://github.com/martinpaljak/jcardsim/blob/fork/src/main/java/com/licel/jcardsim/utils/JavaCardApiProcessor.java#L41).
+
+This assures that the interface fields (constants etc) are copied verbatim, but still requires substantial mirroring of the source and manual coupling on code level.
+
+Actual crypto (that normally is selectively implemented by JavaCard platform) is implemented with the help of BouncyCastle Java provider.
+
+## JVM lifetime
+Both Oracle's simulator and standard jcardsim assume that "card lifetime" is "process lifetime" - if the process dies, the card state is destroyed and a new simulator process (or simulator instance, in case of jcardsim) starts with a fresh and clean card.
+
+There is code in jcardsim that supposedly allow to persist card state to a file, with the help of [kryo](https://github.com/EsotericSoftware/kryo), so a card state could be "shelved" much like a physical card.
+
+## Interfacing with the simulator
+- "proprietary" class
+- javax.smartcardio adapter on top
+- BixV/vsmartcard "servers"
+
+
+
