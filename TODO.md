@@ -3,6 +3,7 @@ Other noteworthy forks:
 - https://github.com/koh-osug/jcardsim
 - https://github.com/Jakuje/jcardsim (OpenSC)
 - https://github.com/arekinath/jcardsim (PivApplet)
+- https://github.com/linaro-swg/jcardsim (multiselect / select next)
 
 Things to fix:
 - update Bouncy plus any tests to latest
