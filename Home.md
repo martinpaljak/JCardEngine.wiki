@@ -4,7 +4,7 @@
 - `cd jcardsim && ./mvnw initialize && ./mvnw verify`
 
 > [!NOTE]
-> the main branch is `fork`, snapshots are built and PR-s should be made against `next` branch.
+> the main branch (for now) is `fork`, snapshots are built and PR-s should be made against `next` branch.
 
 ## Maven coordinates
 ```xml
@@ -54,7 +54,12 @@ There is code in jcardsim that supposedly allow to persist card state to a file,
 | PC/SC interface | vsmartcard | yes, on Linux |
 | javax.smartcardio | yes | yes |
 | open source | yes | no |
-| code coverage for applets | yes, jacoco | ... tbd ? |
+| code coverage for applets | yes, jacoco | no |
+
+Refs:
+- https://forums.oracle.com/ords/apexds/post/jcdk24-1-amservice-generating-applet-code-coverage-using-c-9778
+
+
 
  
 
