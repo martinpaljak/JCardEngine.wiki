@@ -43,7 +43,7 @@ There is code in jcardsim that supposedly allow to persist card state to a file,
 ## Interfacing with the simulator
 - "proprietary" class
 - javax.smartcardio adapter on top
-- BixV/vsmartcard "servers"
+- BixV/vsmartcard/oracle-pcsc "servers"
 
 
 # Oracle vs jcardsim
@@ -51,7 +51,7 @@ There is code in jcardsim that supposedly allow to persist card state to a file,
 |:------|:-----|:-----|
 | GlobalPlatform support | N/A | yes (2.3) |
 | JavaCard API | 3.0.5 (sort of) | 3.2 |
-| PC/SC interface | vsmartcard | yes, on Linux |
+| PC/SC interface | yes | yes, on Linux |
 | javax.smartcardio | yes | yes |
 | open source | yes | no |
 | code coverage for applets | yes, jacoco | no |
