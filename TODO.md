@@ -12,4 +12,12 @@ Things to fix:
 - bring in memory type flexibility from latest runtime specs (transient keys, curve templates)
   - https://github.com/simonratner/jcardsim/commit/4aedea69de9355e20313c72abf6bb0fdf754628a
 - clearly separate the "interfacing" parts (virtual readers, javax.smartcardio)
-  - add documentation for remote socket-based jcardsim usage allowing multiple simulated cards on a single machine
+  - add documentation for remote socket-based jcardsim usage allowing multiple simulated cards on a single virtual machine
+
+Internals:
+- clarify threading and object isolation (threadlocals is not what is needed, a Simulator should be self-contained (but threadsafe))
+- get rid of RMI parts
+- get rid of Properties
+  - a compile-time toolkit, think of it like "not spring but micronaut"
+- get rid of "apdu script player"
+  - "you don't test website front page functionality by replaying pcap-s"
