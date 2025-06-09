@@ -5,7 +5,7 @@ Other noteworthy forks:
 - https://github.com/arekinath/jcardsim (PivApplet)
 - https://github.com/linaro-swg/jcardsim (multiselect / select next)
 
-Things to fix:
+### Things to fix:
 - update Bouncy plus any tests to latest
 - fix issues with compatibility and crypto (RSA NOPAD, ECDSA precomputed hash etc)
   - https://github.com/mrautio/jcardsim/commit/9f8d6ff85d4e528db7245cfb45bde8f93168d1b2
@@ -14,10 +14,12 @@ Things to fix:
 - clearly separate the "interfacing" parts (virtual readers, javax.smartcardio)
   - add documentation for remote socket-based jcardsim usage allowing multiple simulated cards on a single virtual machine
 
-Internals:
-- clarify threading and object isolation (threadlocals is not what is needed, a Simulator should be self-contained (but threadsafe))
+## Internals
+> [!TIP]
+> a compile-time toolkit, think of it like "not spring but micronaut"
+
+- clarify static/instance fields, threading and object isolation (threadlocals is not what is needed, a Simulator should be self-contained (but threadsafe))
 - get rid of RMI parts
 - get rid of Properties
-  - a compile-time toolkit, think of it like "not spring but micronaut"
-- get rid of "apdu script player"
+- get rid of "apdu script player" and CLI parts
   - "you don't test website front page functionality by replaying pcap-s"
