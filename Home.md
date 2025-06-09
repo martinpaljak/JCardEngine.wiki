@@ -1,5 +1,5 @@
 # Getting the source and building
-- JDK 8, 11 or 17
+- LTS JDK 8, 11, 17 or 21
 - `git clone --recursive https://github.com/martinpaljak/jcardsim`
 - `cd jcardsim && ./mvnw initialize && ./mvnw verify`
 
@@ -23,7 +23,7 @@
 <dependency>
     <groupId>com.github.martinpaljak</groupId>
     <artifactId>jcardsim</artifactId>
-    <version>25.06.XX</version>
+    <version>25.06.07-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -51,10 +51,11 @@ There is code in jcardsim that supposedly allow to persist card state to a file,
 |:------|:-----|:-----|
 | GlobalPlatform support | N/A | yes (2.3) |
 | JavaCard API | 3.0.5 (sort of) | 3.2 |
-| PC/SC interface | yes | yes, on Linux |
+| code coverage for applets | yes, jacoco | no |
+| PC/SC interface | yes* | yes, on Linux |
 | javax.smartcardio | yes | yes |
 | open source | yes | no |
-| code coverage for applets | yes, jacoco | no |
+| architecture | any* | x86 |
 
 Refs:
 - https://forums.oracle.com/ords/apexds/post/jcdk24-1-amservice-generating-applet-code-coverage-using-c-9778
