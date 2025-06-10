@@ -12,6 +12,7 @@
 - you click it, browse to the generated YourApplet.zip file, and open it
 - JAndroidCard sets up jcardsim simulator instance with the install manifest data and hooks up the defined AID-s with the system
    - https://developer.android.com/reference/android/nfc/cardemulation/CardEmulation#registerAidsForService(android.content.ComponentName,%20java.lang.String,%20java.util.List%3Cjava.lang.String%3E)
+- JAndroidCard will pipe APDU-s between HCE and Simulator
 - you can now tap the phone to a NFC reader to use the phone just like a JavaCard that has YourApplet installed.
   - caveats about data and applet_lifecycle==app_lifecycle, background/foreground routing etc apply.
 
