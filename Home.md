@@ -52,7 +52,7 @@ Issues with jcardsim and focus of the fork is split as follows:
 - interfacing and DX
   - virtual readers (javax.smartcardio, VSmartCard, BixVReader, Oracle PC/SC)
   - explicit composition of card (applets) vs indirect properties + instantiation
-  - command line tools
+  - command line tool (not unlike GlobalPlatformPro)
   - interfacing to Oracle Simulator from same framework
 
 # Oracle vs jcardsim
