@@ -40,12 +40,20 @@ Both Oracle's simulator and standard jcardsim assume that "card lifetime" is "pr
 
 There is code in jcardsim that supposedly allow to persist card state to a file, with the help of [kryo](https://github.com/EsotericSoftware/kryo), so a card state could be "shelved" much like a physical card.
 
-
-## Interfacing with the simulator
-- "proprietary" class
-- javax.smartcardio adapter on top
-- BixV/vsmartcard/oracle-pcsc "servers"
-
+## Areas of focus
+Issues with jcardsim and focus of the fork is split as follows:
+- "core" and platform correctness
+  - JC API revision conformance (transient keys, OneShot etc)
+  - internal structures and interfaces (not visible to users)
+  - build scaffolding (Maven, ASM, GHA, repo etc)
+  - threading assumptions
+- algorithm completeness and correction
+  - PACE_GM, bugs etc
+- interfacing and DX
+  - virtual readers (javax.smartcardio, VSmartCard, BixVReader, Oracle PC/SC)
+  - explicit composition of card (applets) vs indirect properties + instantiation
+  - command line tools
+  - interfacing to Oracle Simulator from same framework
 
 # Oracle vs jcardsim
 | | jcardsim | Oracle |
