@@ -21,4 +21,4 @@
 - maybe route some crypto ops in the jcardsim JC API to Keychain etc
 
 > [!NOTE]
-> This is not unlike https://frankmorgner.github.io/vsmartcard/ACardEmulator/README.html or https://web.archive.org/web/20240927032835/https://github.com/martinpaljak/mobiil-idkaart but the idea here is to make a single Android app and dynamically load applets into it. And the possible hooking up to Keychain or other similar shenanigans.
+> This is not unlike https://frankmorgner.github.io/vsmartcard/ACardEmulator/README.html or https://web.archive.org/web/20240927032835/https://github.com/martinpaljak/mobiil-idkaart but the idea here is to make a single Android app and dynamically load applets into it. And the possible hooking up of the simulator to Keychain backends or other similar shenanigans.
