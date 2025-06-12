@@ -4,7 +4,7 @@
 - `cd jcardsim && ./mvnw initialize && ./mvnw verify`
 
 > [!NOTE]
-> the main branch (for now) is `fork`, snapshots are built and PR-s should be made against `next` branch.
+> the main branch (for now) is `next`, from what snapshots are built and PR-s should be made against.
 
 ## Maven coordinates
 ```xml
