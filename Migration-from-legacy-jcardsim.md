@@ -33,7 +33,7 @@ echo "com.licel.jcardsim.card.applet.0.Class=openpgpcard.OpenPGPApplet" >> openp
 echo "com.licel.jcardsim.card.ATR=3B80800101" >> openpgp_jcardsim.cfg;
 echo "com.licel.jcardsim.vsmartcard.host=localhost" >> openpgp_jcardsim.cfg;
 echo "com.licel.jcardsim.vsmartcard.port=35963" >> openpgp_jcardsim.cfg;
-java -cp jcardsim-3.0.5-SNAPSHOT.jar com.licel.jcardsim.remote.VSmartCard openpgp_jcardsim.cfg
+java -cp openpgp-build/bin:jcardsim-3.0.5-SNAPSHOT.jar com.licel.jcardsim.remote.VSmartCard openpgp_jcardsim.cfg
 ```
 
-New: `java -jar jcardsim-25.06.08.jar --atr 3B80800101 --vsmartcard applet.cap`
+New: `java -jar jcardsim-25.06.08.jar --atr 3B80800101 --vsmartcard openpgp-applet/openpgp.cap`
