@@ -7,6 +7,9 @@
 > [!NOTE]
 > the main branch (for now) is `next`, from what snapshots are built and PR-s should be made against.
 
+> [!IMPORTANT]
+> This is not a drop-in replacement for legacy jcardsim, learn about the major differences (improvements) here: [[migration from legacy jcardsim]]
+
 ## Maven coordinates
 ```xml
 <repositories>
