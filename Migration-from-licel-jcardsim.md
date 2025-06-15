@@ -5,12 +5,12 @@ This fork is not a drop-in replacement for https://github.com/licel/jcardsim. A 
 Unlike original jcardsim, this version intends to be a compile-time toolkit. Any class loading should be done by the caller (as is done by jcardsim tool) and the API only takes classes as input. Simulator core does not deal with class loading based on name or jar file.
 
 ### No (system) properties
-Old: config file with properties defining class names or setting system properties with applet class names and AID-s
+Old: config file with properties defining class names or AID-s that get converted to system properties or setting system properties with applet class names and AID-s directly
 
 New: N/A, set up the simulator programmatically, or with `InstallSpec` or via `jcardsim` command line utility.
 
-### No pseud-apdus for applet creation
-The old process of setting applet AID-s and class names via properties/config file and then calling a "create applet" APDU as the first command are gone. Simulator applets must be set up programmatically. `jcardsim` command line utility does that.
+### No pseudo-apdu for applet creation
+The old process of setting applet AID-s and class names via properties/config file, letting the simulator try to load the classes, and do preliminary setup steps and then calling a "create applet" APDU as the first command are gone. Simulator applets must be set up in full programmatically. `jcardsim` command line utility does that.
 
 ### No more RMI
 No RMI on the host side nor on the JavaCard framework side. If you actually need it (read: are using it on a real card), let me know.
