@@ -15,9 +15,17 @@ The old process of setting applet AID-s and class names via properties/config fi
 ### No more RMI
 No RMI on the host side nor on the JavaCard framework side. If you actually need it (read: are using it on a real card), let me know.
 
-### Unified command line tool
+### Unified command line tool (and no properties)
 Instead of calling random classes in the classpath, there is a unified command line tool for starting remote reader processes (and do any necessary class loading)
 
-Old: `java -cp jcardsim.jar com.licel.jcardsim.remote.VSmartCard foo.conf`
+Old:
+```
+echo "com.licel.jcardsim.card.applet.0.AID=D2760001240102000000000000010000" > openpgp_jcardsim.cfg;
+echo "com.licel.jcardsim.card.applet.0.Class=openpgpcard.OpenPGPApplet" >> openpgp_jcardsim.cfg;
+echo "com.licel.jcardsim.card.ATR=3B80800101" >> openpgp_jcardsim.cfg;
+echo "com.licel.jcardsim.vsmartcard.host=localhost" >> openpgp_jcardsim.cfg;
+echo "com.licel.jcardsim.vsmartcard.port=35963" >> openpgp_jcardsim.cfg;
+java -cp jcardsim-3.0.5-SNAPSHOT.jar com.licel.jcardsim.remote.VSmartCard openpgp_jcardsim.cfg
+```
 
-New: `java -jar jcardsim-25.06.08.jar --vsmartcard applet.cap`
+New: `java -jar jcardsim-25.06.08.jar --atr 3B80800101 --vsmartcard applet.cap`
