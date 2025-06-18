@@ -1,16 +1,22 @@
 # Major differences
 This fork is not a drop-in replacement for https://github.com/licel/jcardsim. A bunch of things have been removed to keep it simple and easy to maintain, and a few things have been re-designed to be more explicit and direct, to support the use cases not possible with Oracle simulator. Migration should be simple and straightforward (but no effort shall be made to try to imitate old behaviours).
 
-### Multi-module project
-Build scaffolding has been split into a simulator core and a command line utility (for starting vsmartcard-style "applet servers")
+### Updated build scaffolding
+Software has been split into modules of a simulator core and a command line utility (for starting vsmartcard-style "applet servers")
 
 ### No shaded artefacts
 The dependency to use for your source project is still `com.github.martinpaljak:jcardsim` but all necessary dependencies come as normal (BouncyCastle, slf4j).
 
 The command line utility `jcardsim` on the other hand includes all dependencies in the executable .jar.
 
-### No class loading
-Unlike original jcardsim, this version intends to be a compile-time toolkit. Any class loading should be done by the caller (as is done by jcardsim tool) and the API only takes classes as input. Simulator core does not deal with class loading based on name or jar file.
+### No hidden class loading
+Unlike original jcardsim, this version intends to be a compile-time toolkit. Any class loading should be done by the caller (as is done by `jcardsim` tool) and the API only takes classes as input. Simulator core does not deal with class loading based on name or .jar file.
+
+### No more `APDUScript`
+> "You can't test a website functionality by replaying PCAP files" _Martin P._
+
+Static script files hit a wall very fast with any non-trivial, non-"Hello, World!" applet. There are other tools to send static APDU-s to PC/SC readers once a virtual card has been set up, or the main use of jcardsim remains to be with (unit) tests, where APDU-s are generated (and verified) by actual Java code. 
+
 
 ### No (system) properties
 Old: config file with properties defining class names or AID-s that get converted to system properties or setting system properties with applet class names and AID-s directly
