@@ -1,5 +1,8 @@
 # "soft JavaCard" for Android HCE
 
+> [!NOTE]
+> This is just an idea, maybe a student will pick it up.
+
 ## Step 1. Prep
 - you have a standard JavaCard applet `YourApplet` that replies "Hello, World!" to a simple APDU.
 - you compile this into a unstripped .cap file with `ant-javacard` (step before CAP conversion)
