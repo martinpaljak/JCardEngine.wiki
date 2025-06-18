@@ -30,7 +30,7 @@ The old process of setting applet AID-s and class names via properties/config fi
 No RMI on the host side nor on the JavaCard framework side. If you actually need it (read: are using it on a real card), let me know.
 
 ### Unified command line tool (with no properties) for "applet servers"
-Instead of calling random classes in the classpath, there is a unified command line tool for starting remote reader processes (and do any necessary class loading)
+Instead of manually setting up a classpath and deep-calling random classes in the classpath, there is a unified command line tool for starting remote reader processes (and do any necessary class loading)
 
 Old:
 ```
