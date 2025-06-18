@@ -1,6 +1,6 @@
 # Getting the source and building
-- LTS JDK 8, 11, 17 or 21
-  - NOTE: it is expected that at some point the minimal required JDK will be 17 (or 11), to be in sync with https://github.com/martinpaljak/ant-javacard/wiki/JavaCard-SDK-and-JDK-version-compatibility
+- LTS JDK 11, 17 or 21
+  - NOTE: minimal JDK MAY be changed to 17 in future, to be in sync with https://github.com/martinpaljak/ant-javacard/wiki/JavaCard-SDK-and-JDK-version-compatibility
 - `git clone --recursive https://github.com/martinpaljak/jcardsim`
 - `cd jcardsim && ./mvnw initialize && ./mvnw verify`
 
