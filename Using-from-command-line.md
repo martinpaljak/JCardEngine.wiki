@@ -32,5 +32,9 @@ Option                       Description
 
 `java -jar jcardsim.jar --vsmartcard-host 192.168.100.47 build/applet.cap --aid 010203040506 --params 01020304`
 
+### Run a specific applet after loading classes to classpath
+
+`java -jar jcardsim.jar simulator/target/classes --applet com.example.samples.SampleApplet --aid 010203040506 --params 01020304`
+
 
 
