@@ -13,7 +13,7 @@ The command line utility `jcardsim` on the other hand includes all dependencies 
 Unlike original jcardsim, this version intends to be a compile-time toolkit. Any class loading should be done by the caller (as is done by `jcardsim` tool) and the API only takes classes as input. Simulator core does not deal with class loading based on name or .jar file.
 
 ### No more `APDUScript`
-> "You can't test a website functionality by replaying PCAP files" _Martin P._
+> "You can't test website functionality by replaying PCAP files" _Martin P._
 
 Static script files hit a wall very fast with any non-trivial, non-"Hello, World!" applet. There are other tools to send static APDU-s to PC/SC readers once a virtual card has been set up, or the main use of jcardsim remains to be with (unit) tests, where APDU-s are generated (and verified) by actual Java code. 
 
