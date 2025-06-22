@@ -1,6 +1,13 @@
 # Major differences
 This fork is not a drop-in replacement for https://github.com/licel/jcardsim. A bunch of things have been removed to keep it simple and easy to maintain, and a few things have been re-designed to be more explicit and direct, to support the use cases not possible with Oracle simulator. Migration should be simple and straightforward (but no effort shall be made to try to imitate old behaviours).
 
+
+### `Simulator` as the main and only interface
+Each `Simulator` instance represents a single "secure element" and is isolated from other `Simulator` instances in a thread. No "runtime sharing". In fact, `SimulatorRuntime` is gone.
+
+### Installation parameters fixed
+Applets receive installation parameters as they would on a JavaCard - with instance AID, GlobalPlatform privileges, and rest of application installation parameters.
+
 ### Updated build scaffolding
 Software has been split into modules of a simulator core and a command line utility (for starting vsmartcard-style "applet servers")
 
