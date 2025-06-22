@@ -3,7 +3,7 @@ This fork is not a drop-in replacement for https://github.com/licel/jcardsim. A 
 
 
 ### `Simulator` as the main and only interface
-Each `Simulator` instance represents a single "secure element" and is isolated from other `Simulator` instances in a thread. No "runtime sharing". In fact, `SimulatorRuntime` is gone.
+Each `Simulator` instance represents a single "secure element" and is isolated from other `Simulator` instances in a thread. No "runtime sharing". In fact, `SimulatorRuntime` is gone. Multiple threads can access a single Simulator in a thread-safe way for communication.
 
 ### Installation parameters fixed
 Applets receive installation parameters as they would on a JavaCard - with instance AID, GlobalPlatform privileges, and rest of application installation parameters.
