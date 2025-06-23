@@ -16,6 +16,9 @@ The dependency to use for your source project is still `com.github.martinpaljak:
 
 The command line utility `jcardsim` on the other hand includes all dependencies in the executable .jar.
 
+### No "synthesized load files"
+jcardsim works on class file level, so the notion of load files and modules makes little sense - all code is readily present in classpath.
+
 ### No hidden class loading
 Unlike original jcardsim, this version intends to be a compile-time toolkit. Any class loading should be done by the caller (as is done by `jcardsim` tool) and the API only takes classes as input. Simulator core does not deal with class loading based on name or .jar file.
 
