@@ -2,7 +2,7 @@
 This fork is not a drop-in replacement for https://github.com/licel/jcardsim. A bunch of things have been removed to keep it simple and easy to maintain, and a few things have been re-designed to be more explicit and direct (or to support the use cases not possible with Oracle simulator) or just re-arranged according to what seems to fit my personal experience. Migration should be simple and straightforward with the help of modern refactoring tools like IntelliJ (no effort shall be made to try to imitate old behaviours or interfaces).
 
 > [!NOTE]
-> Until a non-preview release, expect class names and package structure to change. But the overall concepts to only be further clarified.
+> Until a non-preview release, class names and package structure may change at any time (but the big picture should remain intact).
 
 ### `Simulator` as the main and only interface
 Each `Simulator` instance represents a single "secure element" and is isolated from other `Simulator` instances in a thread. No unexpected "runtime sharing" between two isntances of `new Simulator()`. In fact, `SimulatorRuntime` is gone. Multiple threads can access a single `Simulator` in a thread-safe way for communication, with the preferred method for non-hello-world samples being via `AutoClosable` `SimulatorSession` instances created via `Simulator.connect(String protocol)`. 
