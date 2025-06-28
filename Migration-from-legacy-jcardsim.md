@@ -1,29 +1,34 @@
 # Major differences
 This fork is not a drop-in replacement for https://github.com/licel/jcardsim. A bunch of things have been removed to keep it simple and easy to maintain, and a few things have been re-designed to be more explicit and direct, to support the use cases not possible with Oracle simulator. Migration should be simple and straightforward (but no effort shall be made to try to imitate old behaviours).
 
+> [!NOTE]
+> Until a non-preview release, expect class names and package structure to change. But the overall concepts to only be further clarified.
 
 ### `Simulator` as the main and only interface
-Each `Simulator` instance represents a single "secure element" and is isolated from other `Simulator` instances in a thread. No "runtime sharing". In fact, `SimulatorRuntime` is gone. Multiple threads can access a single Simulator in a thread-safe way for communication.
+Each `Simulator` instance represents a single "secure element" and is isolated from other `Simulator` instances in a thread. No unexpected "runtime sharing" between two isntances of `new Simulator()`. In fact, `SimulatorRuntime` is gone. Multiple threads can access a single `Simulator` in a thread-safe way for communication, with the preferred method for non-hello-world samples being via `AutoClosable` `SimulatorSession` instances created via `Simulator.connect(String protocol)`. 
 
 ### Installation parameters fixed
-Applets receive installation parameters as they would on a JavaCard - with instance AID, GlobalPlatform privileges, and rest of application installation parameters.
+Applets receive installation parameters as they would on a JavaCard - with instance AID, GlobalPlatform privileges, and rest of application installation parameters, not as arbitrary byte arrays. Installation parameters are forwarded to applets as one would receive on an actual card (`Simulator.installApplet(FooBar.class, XXYY)` input is same as `gp --install ... --parameters XXYY`)
 
 ### Updated build scaffolding
 Software has been split into modules of a simulator core and a command line utility (for starting vsmartcard-style "applet servers")
 
 ### No shaded artefacts
-The dependency to use for your source project is still `com.github.martinpaljak:jcardsim` but all necessary dependencies come as normal (BouncyCastle, slf4j).
+The dependency to use for your source project is still `com.github.martinpaljak:jcardsim` but all necessary dependencies come as normal (BouncyCastle, slf4j, ASM).
 
 The command line utility `jcardsim` on the other hand includes all dependencies in the executable .jar.
 
 ### No "synthesized load files"
-jcardsim works on class file level, so the notion of load files and modules makes little sense - all code is readily present in classpath.
+jcardsim works on classpath level, so the notion of load files and modules makes little sense - all code is readily present in the classpath.
 
 ### No hidden class loading
 Unlike original jcardsim, this version intends to be a compile-time toolkit. Any class loading should be done by the caller (as is done by `jcardsim` tool) and the API only takes classes as input. Simulator core does not deal with class loading based on name or .jar file.
 
+### Applet isolation by default
+Depending on the use case, the default isolation of applets into a single `Simulator` instance might be a good or bad feature. It assures that two instances of the same applet in two different Simulator-s don't interact on static field level, but also disallow introspection into small throwaway applet static fields. Use `Simulator.installExposedApplet()` to be able to introspect applet classes from tests instead of the default isolated behaviour of `Simulator.installApplet()`. Rule of thumb: if you do simple tests in the context of a single-use JVM, it should be safe to use the exposed methods.
+
 ### No more `APDUScript`
-> "You can't test website functionality by replaying PCAP files" _Martin P._
+> "You shouldn't try to test website functionality by replaying PCAP files" _Martin P._
 
 Static script files hit a wall very fast with any non-trivial, non-"Hello, World!" applet. There are other tools to send static APDU-s to PC/SC readers once a virtual card has been set up, or the main use of jcardsim remains to be with (unit) tests, where APDU-s are generated (and verified) by actual Java code. 
 
