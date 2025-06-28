@@ -32,7 +32,7 @@ Depending on the use case, the default isolation of applets into a single `Simul
 ### No more `APDUScript`
 > "You shouldn't try to test website functionality by replaying PCAP files" _Martin P._
 
-Static script files hit a wall very fast with any non-trivial, non-"Hello, World!" applet. There are other tools to send static APDU-s to PC/SC readers once a virtual card has been set up, or the main use of jcardsim remains to be with (unit) tests, where APDU-s are generated (and verified) by actual Java code. 
+Static script files hit a wall very fast with any non-trivial, non-"Hello, World!" applet. There are other tools to send static APDU-s to PC/SC readers once a virtual card has been set up, or the main use of jcardsim remains to be with (unit) tests, where APDU-s are dynamically generated (and verified) by actual Java code. 
 
 
 ### No (system) properties
