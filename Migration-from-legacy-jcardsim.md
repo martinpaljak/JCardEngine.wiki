@@ -1,5 +1,5 @@
 # Major differences
-This fork is not a drop-in replacement for https://github.com/licel/jcardsim. A bunch of things have been removed to keep it simple and easy to maintain, and a few things have been re-designed to be more explicit and direct, to support the use cases not possible with Oracle simulator. Migration should be simple and straightforward with the help of modern refactoring tools like IntelliJ (but no effort shall be made to try to imitate old behaviours).
+This fork is not a drop-in replacement for https://github.com/licel/jcardsim. A bunch of things have been removed to keep it simple and easy to maintain, and a few things have been re-designed to be more explicit and direct (or to support the use cases not possible with Oracle simulator) or just re-arranged according to what seems to fit my personal experience. Migration should be simple and straightforward with the help of modern refactoring tools like IntelliJ (no effort shall be made to try to imitate old behaviours or interfaces).
 
 > [!NOTE]
 > Until a non-preview release, expect class names and package structure to change. But the overall concepts to only be further clarified.
