@@ -1,8 +1,8 @@
 # Getting the source and building
 - LTS JDK 11, 17 or 21
   - NOTE: minimal JDK MAY be changed to 17 in future, to be in sync with https://github.com/martinpaljak/ant-javacard/wiki/JavaCard-SDK-and-JDK-version-compatibility
-- `git clone --recursive https://github.com/martinpaljak/jcardsim`
-- `cd jcardsim && ./mvnw initialize && ./mvnw verify`
+- `git clone --recursive https://github.com/martinpaljak/jcardengine`
+- `cd jcardengine && ./mvnw initialize && ./mvnw verify`
 
 > [!NOTE]
 > the main branch (for now) is `next`, from what snapshots are built and PR-s should be made against.
@@ -27,23 +27,21 @@
 <dependency>
     <groupId>com.github.martinpaljak</groupId>
     <artifactId>jcardengine</artifactId>
-    <version>25.06.07-SNAPSHOT</version>
+    <version>25.06.30-SNAPSHOT</version>
 </dependency>
 ```
 
 # Modus Operandi
-jcardsim does not implement JavaCard API in 100% vanilla Java. Instead, it relies heavily on the [ASM bytecode manipulation library](https://asm.ow2.io) to inject the proxy classes (that resemble JavaCard SDK API by shape) into the vanilla SDK API classes during compile time (Maven's [`process-classes`](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html#Lifecycle_Reference) lifecycle), based on a manual mapping as defined by the [processing tool](https://github.com/martinpaljak/jcardsim/blob/fork/src/main/java/com/licel/jcardsim/utils/JavaCardApiProcessor.java#L41).
+JCardEngine relies on [ASM bytecode manipulation library](https://asm.ow2.io) to inject proxy classes (that resemble JavaCard SDK API by shape) into the vanilla Java Card SDK API classes during compile time (Maven's [`process-classes`](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html#Lifecycle_Reference) lifecycle), based on a manual mapping as defined by the [processing tool](https://github.com/martinpaljak/jcardsim/blob/fork/src/main/java/com/licel/jcardsim/utils/JavaCardApiProcessor.java#L41).
 
 This assures that the interface fields (constants etc) are copied verbatim, but still requires substantial mirroring of the source and manual coupling on code level.
 
 The proxy classes do the minimal scaffolding necessary (with many crypto objects it is neatly just returning the necessary implementations from `getInstance(...)` that return actual implementation classes. Actual crypto (that normally is selectively implemented by JavaCard platform) is implemented with the help of BouncyCastle Java provider.
 
 ## JVM lifetime
-Both Oracle's simulator and standard jcardsim assume that "card lifetime" is "process lifetime" - if the process dies, the card state is destroyed and a new simulator process (or simulator instance, in case of jcardsim) starts with a fresh and clean card.
+Both Oracle's simulator and standard JCardEngine assume that "card lifetime" is "process lifetime" - if the process dies, the card state is destroyed and a new simulator process (or simulator instance, in case of JCardEngine) starts with a fresh and clean card.
 
-There is code in jcardsim that supposedly allow to persist card state to a file, with the help of [kryo](https://github.com/EsotericSoftware/kryo), so a card state could be "shelved" much like a physical card.
-
-## Areas of focus
+## Areas of focus for JCardEngine
 Issues with jcardsim and focus of the fork is split as follows:
 - "core" and platform correctness
   - JC API revision conformance (transient keys, OneShot etc)
