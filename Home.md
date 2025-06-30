@@ -26,7 +26,7 @@
 
 <dependency>
     <groupId>com.github.martinpaljak</groupId>
-    <artifactId>jcardsim</artifactId>
+    <artifactId>jcardengine</artifactId>
     <version>25.06.07-SNAPSHOT</version>
 </dependency>
 ```
@@ -58,10 +58,10 @@ Issues with jcardsim and focus of the fork is split as follows:
   - command line tool (not unlike GlobalPlatformPro)
   - interfacing to Oracle Simulator from same framework
 
-# Oracle vs jcardsim
-| | jcardsim | Oracle |
+# Oracle vs JCardEngine
+| | JCardEngine | Oracle |
 |:------|:-----|:-----|
-| GlobalPlatform support | N/A | yes (2.3) |
+| GlobalPlatform support | yes* | yes (2.3) |
 | JavaCard API | 3.0.5 (sort of) | 3.2 |
 | code coverage for applets | yes, jacoco | no |
 | PC/SC interface | yes* | yes, on Linux |
