@@ -26,7 +26,7 @@ Option                          Description
 --vsmartcard-protocol <String>  VSmartCard protocol (default: *)                
 ```
 
-## Supported PC/SC adapters (clients)
+# Supported PC/SC adapters (clients)
 
 |  Adapter     | Windows | macOS | Linux |
 |:-------------|:--------|:------|:------|
@@ -34,10 +34,10 @@ Option                          Description
 | Oracle JavaCard SDK | N/A | N/A | yes  |
 
 
-### Setting up `vsmartcard` on Linux
+## Setting up `vsmartcard` on Linux
 - as per original instructions
 
-### Setting up `vsmartcard` on macOS
+## Setting up `vsmartcard` on macOS
 ```
 brew install autoconf automake libtool help2man
 git clone --recursive git@github.com:frankmorgner/vsmartcard
@@ -47,28 +47,28 @@ autoreconf -ivf
 # edit Info.plist, add hub VID/PID, re-plug normal reader
 ```
 
-### Setting up `vsmartcard` on Windows
+## Setting up `vsmartcard` on Windows
 
 
-### Setting up Oracle JavaCard SDK PC/SC driver on Linux
+## Setting up Oracle JavaCard SDK PC/SC driver on Linux
 
 https://docs.oracle.com/en/java/javacard/3.2/jcdksu/install-and-setup-pcsc-lite-and-ifd-handler.html
 
-## Examples
+# Examples
 
-### Run the single applet from applet.cap with installation parameters
+## Run the single applet from applet.cap with installation parameters
 
 `java -jar jcard.jar --vsmartcard build/applet.cap --params 01020304`
 
-### Run the single applet from applet.cap with specific AID and installation parameters
+## Run the single applet from applet.cap with specific AID and installation parameters
 
 `java -jar jcard.jar --vsmartcard build/applet.cap --aid 010203040506 --params 01020304`
 
-### Run the single applet from applet.cap, connecting to vsmartcard on another host
+## Run the single applet from applet.cap, connecting to vsmartcard on another host
 
 `java -jar jcard.jar --vsmartcard-host 192.168.100.47 build/applet.cap --aid 010203040506 --params 01020304`
 
-### Run a specific applet after loading classes to classpath
+## Run a specific applet after loading classes to classpath
 
 `java -jar jcard.jar simulator/target/classes --applet com.example.samples.SampleApplet --aid 010203040506 --params 01020304`
 
