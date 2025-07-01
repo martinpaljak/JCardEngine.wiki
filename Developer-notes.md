@@ -1,3 +1,11 @@
+# Getting the source and building
+- LTS JDK 11, 17 or 21
+  - NOTE: minimal JDK MAY be changed to 17 in future, to be in sync with https://github.com/martinpaljak/ant-javacard/wiki/JavaCard-SDK-and-JDK-version-compatibility
+- `git clone --recursive https://github.com/martinpaljak/jcardengine`
+- `cd jcardengine && ./mvnw initialize && ./mvnw verify`
+
+> [!NOTE]
+> the main branch (for now) is `next`, from what snapshots are built and PR-s should be made against.
 
 # Modus Operandi
 JCardEngine relies on [ASM bytecode manipulation library](https://asm.ow2.io) to inject proxy classes (that resemble JavaCard SDK API by shape) into the vanilla Java Card SDK API classes during compile time (Maven's [`process-classes`](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html#Lifecycle_Reference) lifecycle), based on a manual mapping as defined by the [processing tool](https://github.com/martinpaljak/jcardsim/blob/fork/src/main/java/com/licel/jcardsim/utils/JavaCardApiProcessor.java#L41).
