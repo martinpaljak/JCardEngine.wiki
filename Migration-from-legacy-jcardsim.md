@@ -5,9 +5,7 @@ This fork is not a drop-in replacement for https://github.com/licel/jcardsim. A 
 > Until a non-preview release, class names and package structure may change at any time (but the big picture should remain intact).
 
 ### `JavaCardEngine` as the main and only interface
-Each `JavaCardEngine` instance represents a single "secure element" and is isolated from other `JavaCardEngine` instances in a thread. No unexpected "runtime sharing" between two isntances of `new Simulator()`. In fact, `SimulatorRuntime` is gone. Multiple threads can access a single `Simulator` in a thread-safe way for communication, with the preferred method for non-hello-world samples being via `AutoClosable` `SimulatorSession` instances created via `JavaCardEngine.connect(String protocol)`.
-
-The main interface towards users is `JavaCardEngine`.
+Each `JavaCardEngine` instance represents a single "secure element" and is isolated from other `JavaCardEngine` instances in a thread. No unexpected "runtime sharing" between two isntances of `new Simulator()`. In fact, `SimulatorRuntime` is gone. Multiple threads can access a single `Simulator` in a thread-safe way for communication, with the preferred method for non-hello-world samples being via `AutoClosable` `EngineSession` instances created via `JavaCardEngine.connect(String protocol)`.
 
 ### Installation parameters fixed
 Applets receive installation parameters as they would on a JavaCard - with instance AID, GlobalPlatform privileges, and rest of application installation parameters, not as arbitrary byte arrays. Installation parameters are forwarded to applets as one would receive on an actual card (`JavaCardEngine.installApplet(FooBar.class, XXYY)` input is same as `gp --install ... --parameters XXYY`)
