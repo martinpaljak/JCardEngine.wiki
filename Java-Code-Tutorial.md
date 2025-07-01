@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This is not a drop-in replacement for legacy jcardsim, learn about the major differences (improvements) here: [[migration from legacy jcardsim]]
+
 ```java
 JavaCardEngine sim = new Simulator();
 
