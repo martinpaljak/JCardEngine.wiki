@@ -26,6 +26,14 @@ Option                          Description
 --vsmartcard-protocol <String>  VSmartCard protocol (default: *)                
 ```
 
+## Supported PC/SC adapters (clients)
+
+|  Adapter     | Windows | macOS | Linux |
+|:-------------|:--------|:------|:------|
+| `vsmartcard` | yes     | yes   | yes   |
+| Oracle JavaCard SDK | N/A | N/A | yes  |
+
+
 ### Run the single applet from applet.cap with installation parameters
 
 `java -jar jcard.jar --vsmartcard build/applet.cap --params 01020304`
