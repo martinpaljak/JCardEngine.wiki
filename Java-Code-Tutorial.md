@@ -21,7 +21,7 @@
     <version>25.06.30-SNAPSHOT</version>
 </dependency>
 ```
-## Basic usage
+## Installing applets
 `JavaCardEngine` provides the features a Card Manager in a traditional JavaCard/GlobalPlatform device would provide: installing and deleting applets. It does this without transformed .cap files, but referencing your applet classes directly from classpath:
 
 ```java
