@@ -85,6 +85,6 @@ JavaCardEngine sim = new Simulator();
 
 // install any necessary applets and initialize them
 
-CardTerminal terminal = CardSimulatorTerminal.create(sim);
+CardTerminal terminal = CardTerminalSimulator.terminal(sim);
 Card card = terminal.connect("*");
 ```
