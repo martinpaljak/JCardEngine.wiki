@@ -34,6 +34,26 @@ Option                          Description
 | Oracle JavaCard SDK | N/A | N/A | yes  |
 
 
+### Setting up `vsmartcard` on Linux
+- as per original instructions
+
+### Setting up `vsmartcard` on macOS
+```
+brew install autoconf automake libtool help2man
+git clone --recursive git@github.com:frankmorgner/vsmartcard
+autoreconf -ivf
+./configure --enable-plist
+# Install the resulting .pkg
+# edit Info.plist, add hub VID/PID, re-plug normal reader
+```
+
+### Setting up `vsmartcard` on Windows
+
+
+### Setting up Oracle JavaCard SDK PC/SC driver on Linux
+
+https://docs.oracle.com/en/java/javacard/3.2/jcdksu/install-and-setup-pcsc-lite-and-ifd-handler.html
+
 ### Run the single applet from applet.cap with installation parameters
 
 `java -jar jcard.jar --vsmartcard build/applet.cap --params 01020304`
