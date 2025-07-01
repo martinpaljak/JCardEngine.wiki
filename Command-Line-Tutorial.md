@@ -28,19 +28,19 @@ Option                          Description
 
 ### Run the single applet from applet.cap with installation parameters
 
-`java -jar jcardsim.jar --vsmartcard build/applet.cap --params 01020304`
+`java -jar jcard.jar --vsmartcard build/applet.cap --params 01020304`
 
 ### Run the single applet from applet.cap with specific AID and installation parameters
 
-`java -jar jcardsim.jar --vsmartcard build/applet.cap --aid 010203040506 --params 01020304`
+`java -jar jcard.jar --vsmartcard build/applet.cap --aid 010203040506 --params 01020304`
 
 ### Run the single applet from applet.cap, connecting to vsmartcard on another host
 
-`java -jar jcardsim.jar --vsmartcard-host 192.168.100.47 build/applet.cap --aid 010203040506 --params 01020304`
+`java -jar jcard.jar --vsmartcard-host 192.168.100.47 build/applet.cap --aid 010203040506 --params 01020304`
 
 ### Run a specific applet after loading classes to classpath
 
-`java -jar jcardsim.jar simulator/target/classes --applet com.example.samples.SampleApplet --aid 010203040506 --params 01020304`
+`java -jar jcard.jar simulator/target/classes --applet com.example.samples.SampleApplet --aid 010203040506 --params 01020304`
 
 
 
