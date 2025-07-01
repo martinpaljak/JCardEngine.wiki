@@ -1,0 +1,1 @@
+[javacard.pro - custom JavaCard applet development services](https://javacard.pro/) &middot; Editing locked due to malicious SPAM, sorry :(
