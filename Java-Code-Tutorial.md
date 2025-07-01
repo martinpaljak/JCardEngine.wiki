@@ -48,6 +48,7 @@ sim.installApplet(aid, YourApplet.class, install_parameters);
 sim.deleteApplet(aid);
 ```
 
+### Exposing applets
 By default applet classes are isolated from the rest of the system. If you'd like to access either static fields or instance fields from your test code, install the applet in "exposed" mode
 
 ```java
@@ -69,3 +70,14 @@ sim.installExposedApplet(aid, YourApplet.class, install_parameters);
 
 System.out.println("Applet got registered: " + YourApplet.registered);
 ```
+
+
+## Sending APDU-s
+
+```java
+try (EngineSession conn = sim.connect("T=CL")) {
+    ResponseAPDU response = conn.transmit(new CommandAPDU(...));
+}
+```
+
+### Using `javax.smartcardio`
