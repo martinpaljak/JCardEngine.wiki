@@ -1,12 +1,3 @@
-# Getting the source and building
-- LTS JDK 11, 17 or 21
-  - NOTE: minimal JDK MAY be changed to 17 in future, to be in sync with https://github.com/martinpaljak/ant-javacard/wiki/JavaCard-SDK-and-JDK-version-compatibility
-- `git clone --recursive https://github.com/martinpaljak/jcardengine`
-- `cd jcardengine && ./mvnw initialize && ./mvnw verify`
-
-> [!NOTE]
-> the main branch (for now) is `next`, from what snapshots are built and PR-s should be made against.
-
 > [!IMPORTANT]
 > This is not a drop-in replacement for legacy jcardsim, learn about the major differences (improvements) here: [[migration from legacy jcardsim]]
 
