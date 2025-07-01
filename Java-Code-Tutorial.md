@@ -22,25 +22,14 @@
 </dependency>
 ```
 ## Basic usage
-
-```java
-JavaCardEngine sim = new Simulator();
-
-AID aid = AIDUtil.create("010203040506");
-sim.installApplet(aid, YourApplet.class);
-
-try (EngineSession session = sim.connect("T=1")) {
-    ResponseAPDU response = session.transmit(new CommandAPDU(...))
-}
-```
-
-`JavaCardEngine` provides the features a Card Manager in a traditional JavaCard/GlobalPlatform device would provide: installing and deleting applets.
+`JavaCardEngine` provides the features a Card Manager in a traditional JavaCard/GlobalPlatform device would provide: installing and deleting applets. It does this without transformed .cap files, but referencing your applet classes directly from classpath:
 
 ```java
 JavaCardEngine sim = new Simulator();
 
 AID aid = AIDUtil.create("010203040506");
 byte[] install_parameters = Hex.decode("01020304")
+
 // Create applet instance
 sim.installApplet(aid, YourApplet.class, install_parameters);
 
@@ -66,7 +55,7 @@ static class YourApplet extends Applet {
      }
 }
 
-sim.installExposedApplet(aid, YourApplet.class, install_parameters);
+sim.installExposedApplet(aid, YourApplet.class, new byte[0]);
 
 System.out.println("Applet got registered: " + YourApplet.registered);
 ```
