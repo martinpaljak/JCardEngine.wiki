@@ -65,8 +65,26 @@ System.out.println("Applet got registered: " + YourApplet.registered);
 
 ```java
 try (EngineSession conn = sim.connect("T=CL")) {
-    ResponseAPDU response = conn.transmit(new CommandAPDU(...));
+    ResponseAPDU response_apdu = conn.transmit(new CommandAPDU(...));
+    byte[] response_bytes = conn.transmit(new byte[] {...});
 }
 ```
 
 ### Using `javax.smartcardio`
+Instead of
+
+```java
+CardTerminal terminal = TerminalFactory.getDefault().terminals().getTerminal("Your Real PC/SC Reader Name");
+Card card = terminal.connect("*");
+```
+
+use
+
+```java
+JavaCardEngine sim = new Simulator();
+
+// install any necessary applets and initialize them
+
+CardTerminal terminal = CardSimulatorTerminal.create(sim);
+Card card = terminal.connect("*");
+```
