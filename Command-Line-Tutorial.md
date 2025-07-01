@@ -48,7 +48,10 @@ autoreconf -ivf
 ```
 
 ## Setting up `vsmartcard` on Windows
-
+As per original instructions:
+- run `certlm.msc`, select `Trusted Root Certification Authorities`, `Certificates`, right click, select `All Tasks`, `Import...`. Browse to the `.cer` in vsmartcard distribution .zip
+- run the installer
+- validate that there is just ONE BiXVReader with `mmc devmgmt.msc` under Smart Card Readers. If you tried installing before having the certificate in place, there would be non-functional items there. Remove all and install again (assuming you have installed the certificate)
 
 ## Setting up Oracle JavaCard SDK PC/SC driver on Linux
 
