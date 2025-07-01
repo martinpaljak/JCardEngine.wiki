@@ -5,19 +5,25 @@
 Non-option arguments:                              
 [File] -- path to .cap or .jar or classes directory
 
-Option                       Description                         
-------                       -----------                         
---aid <String>               Applet AID                          
---applet <String>            Applet to install                   
---atr <String>               ATR to use (hex)                    
--h, --help                   Show this help                      
---jcsdk                      Run a JCSDK server                  
---jcsdk-host <String>        host to listen on (default: 0.0.0.0)
---jcsdk-port <Integer>       port to listen on (default: 9025)   
---params <String>            Installation parameters             
---vsmartcard                 Run a VSmartCard client             
---vsmartcard-host <String>   VSmartCard host (default: 127.0.0.1)
---vsmartcard-port <Integer>  VSmartCard port (default: 35963)    
+Option                          Description                                     
+------                          -----------                                     
+-V, --version                   Show version                                    
+--aid <String>                  Applet AID                                      
+--applet <String>               Applet to install                               
+--atr <String>                  ATR to use (hex) (default:                      
+                                  3B9F968131FE454F52434C2D4A43332E324750322E3323)
+-h, --help                      Show this help                                  
+--jcsdk                         Run a JCSDK server                              
+--jcsdk-atr <String>            ATR to report                                   
+--jcsdk-host <String>           host to listen on (default: 0.0.0.0)            
+--jcsdk-port <Integer>          port to listen on (default: 9025)               
+--jcsdk-protocol <String>       Protocol to use towards simulator (default: *)  
+--params <String>               Installation parameters                         
+--vsmartcard                    Run a VSmartCard client                         
+--vsmartcard-atr <String>       VSmartCard ATR                                  
+--vsmartcard-host <String>      VSmartCard host (default: 127.0.0.1)            
+--vsmartcard-port <Integer>     VSmartCard port (default: 35963)                
+--vsmartcard-protocol <String>  VSmartCard protocol (default: *)                
 ```
 
 ### Run the single applet from applet.cap with installation parameters
