@@ -33,3 +33,39 @@ try (EngineSession session = sim.connect("T=1")) {
     ResponseAPDU response = session.transmit(new CommandAPDU(...))
 }
 ```
+
+`JavaCardEngine` provides the features a Card Manager in a traditional JavaCard/GlobalPlatform device would provide: installing and deleting applets.
+
+```java
+JavaCardEngine sim = new Simulator();
+
+AID aid = AIDUtil.create("010203040506");
+byte[] install_parameters = Hex.decode("01020304")
+// Create applet instance
+sim.installApplet(aid, YourApplet.class, install_parameters);
+
+// Delete applet instance
+sim.deleteApplet(aid);
+```
+
+By default applet classes are isolated from the rest of the system. If you'd like to access either static fields or instance fields from your test code, install the applet in "exposed" mode
+
+```java
+
+static class YourApplet extends Applet {
+     public static boolean registered = false;
+
+     public static void install(byte[] bArray, short bOffset, byte bLength) throws ISOException {
+         new YourApplet().register();
+         registered = true;
+     }
+
+     public void process(APDU apdu) {
+         // other code
+     }
+}
+
+sim.installExposedApplet(aid, YourApplet.class, install_parameters);
+
+System.out.println("Applet got registered: " + YourApplet.registered);
+```
