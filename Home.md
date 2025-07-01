@@ -1,23 +1,4 @@
-## Maven coordinates
-```xml
-<repositories>
-    <repository>
-        <id>javacard-pro</id>
-        <url>https://mvn.javacard.pro/maven/</url>
-    </repository>
-    <!-- for SNAPSHOT version -->
-     <repository>
-         <id>javacard-pro-snapshots</id>
-         <url>https://mvn.javacard.pro/maven/SNAPSHOTS/</url>  
-     </repository>
-</repositories>
 
-<dependency>
-    <groupId>com.github.martinpaljak</groupId>
-    <artifactId>jcardengine</artifactId>
-    <version>25.06.30-SNAPSHOT</version>
-</dependency>
-```
 
 ## Usage patterns
 
