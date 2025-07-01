@@ -1,7 +1,7 @@
 # Not unlike GlobalPlatformPro
 
 ```
-% java -jar jcardsim-25.06.07-SNAPSHOT.jar --help
+% java -jar jcard.jar --help
 Non-option arguments:                              
 [File] -- path to .cap or .jar or classes directory
 
