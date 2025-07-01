@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> This is not a drop-in replacement for legacy jcardsim, learn about the major differences (improvements) here: [[migration from legacy jcardsim]]
+> `JCardEngine` is not a drop-in replacement for legacy jcardsim, learn about the major differences (improvements) here: [[migration from legacy jcardsim]]
 
 ## Maven coordinates
 ```xml
@@ -38,7 +38,7 @@ sim.deleteApplet(aid);
 ```
 
 ### Exposing applets
-By default applet classes are isolated from the rest of the system. If you'd like to access either static fields or instance fields from your test code, install the applet in "exposed" mode
+By default applet classes are isolated from the rest of the system. If you'd like to access either static fields or instance fields from your test code, install the applet in _exposed_ mode
 
 ```java
 
