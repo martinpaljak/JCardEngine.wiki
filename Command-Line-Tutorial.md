@@ -54,6 +54,8 @@ autoreconf -ivf
 
 https://docs.oracle.com/en/java/javacard/3.2/jcdksu/install-and-setup-pcsc-lite-and-ifd-handler.html
 
+## Examples
+
 ### Run the single applet from applet.cap with installation parameters
 
 `java -jar jcard.jar --vsmartcard build/applet.cap --params 01020304`
