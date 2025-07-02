@@ -73,6 +73,9 @@ try (EngineSession conn = sim.connect("T=CL")) {
 }
 ```
 
+> [!IMPORTANT]
+> `EngineSession` must be `.close()`-d, as it guards the exclusive access to the simulator! Use try-with-resources!
+
 ### Using `javax.smartcardio`
 Instead of
 
