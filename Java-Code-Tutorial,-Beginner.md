@@ -25,7 +25,7 @@
 `JavaCardEngine` provides the features a Card Manager in a traditional JavaCard/GlobalPlatform device would provide: installing and deleting applets. It does this without transformed .cap files, but referencing your applet classes directly from classpath:
 
 ```java
-JavaCardEngine sim = new Simulator();
+JavaCardEngine sim = JavaCardEngine.create();
 
 AID aid = AIDUtil.create("010203040506");
 byte[] install_parameters = Hex.decode("01020304")
@@ -87,7 +87,7 @@ Card card = terminal.connect("*");
 use
 
 ```java
-JavaCardEngine sim = new Simulator();
+JavaCardEngine sim = JavaCardEngine.create();
 
 // install any necessary applets and initialize them
 
