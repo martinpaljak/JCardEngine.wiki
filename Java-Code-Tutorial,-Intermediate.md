@@ -1,1 +1,30 @@
 # Creating PC/SC adapters programmatically
+`AbstractTCPAdapter` implementations exist for `vsmartcard` and Oracle Java Card SDK simulator.
+
+Once you've created the simulator, pass in the necessary host (which default to `0.0.0.0` when listening and `127.0.0.1` when connecting) and port parameters.
+
+```java
+VirtualCardEngine sim = new Simulator();
+
+// Set up the virtual card as needed with sim.installApplet();
+
+AbstractTCPAdapter adapter = new VSmartCardClient("192.168.100.1", 26394, sim);
+```
+
+It is intended to run in a thread, and will pass the commands from the remote side to your applet(s).
+
+```java
+ExecutorService executor = Executors.newSingleThreadExecutor();
+
+executor.submit(adapter);
+```
+
+The adapter can be tuned to expose a specific protocol via the PC/SC adapter or to have a specific ATR.
+
+```java
+
+adapter = adapter.withProtocol("T=CL"); // Applets will see all APDU-s as from contactless A interface
+
+adapter = adapter.withATR(Hex.decode("XXYY")); // PC/SC driver will report XXYY as ATR to applications
+
+```
