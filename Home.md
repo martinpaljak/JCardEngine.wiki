@@ -10,14 +10,15 @@ It also comes as a command line utility `jcard` to quickly fire up existing appl
 | JavaCard API           | 3.0.5 (WIP) | 3.2   | |
 | Works from classpath   | yes         | no        | |
 | Support for CAP files  | no          | yes       | |
-| GlobalPlatform support | yes*        | yes (2.3) | will embed [GlobalPlatformPro](https://github.com/martinpaljak/GlobalPlatformPro)|
+| GlobalPlatform support | yes* (WIP)  | yes (2.3) | will embed [GlobalPlatformPro](https://github.com/martinpaljak/GlobalPlatformPro) |
 | code coverage for applets | yes, jacoco | no | |
 | PC/SC interface | yes* | yes, on Linux | via [vsmartcard](https://github.com/frankmorgner/vsmartcard) |
 | javax.smartcardio | yes | yes | |
 | architecture | any* | x86 | pure Java |
 | open source | yes | no | Apache 2.0 license |
 
-Refs:
+Notes:
+- WIP stands for Work In Progress
 - https://forums.oracle.com/ords/apexds/post/jcdk24-1-amservice-generating-applet-code-coverage-using-c-9778
 
 ## Areas of focus for JCardEngine
