@@ -37,6 +37,9 @@ sim.installApplet(aid, YourApplet.class, install_parameters);
 sim.deleteApplet(aid);
 ```
 
+### JVM lifetime
+JCardEngine provides ephemeral JavaCard environment where the "card lifetime" is "process lifetime" - if the JVM dies, the card state is destroyed and a new simulator process (or even a new simulator instance, in case of JCardEngine) starts with a fresh and clean card.
+
 ### Exposing applets
 By default applet classes are isolated from the rest of the system. If you'd like to access either static fields or instance fields from your test code, install the applet in _exposed_ mode
 
