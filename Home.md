@@ -1,10 +1,8 @@
 
-`JCardEngine` is designed as a testing utility for JavaCard applets, providing lightweight "ephemeral" JavaCard environment to run applet code on a traditional JVM and exchange APDU-s with it. It does this by simulating the JavaCard system classes (`JCSystem`, `GPSystem`) and taking care of applet initialization via your `Applet.install()` method. Cryptography is provided via Bouncy Castle. See [[Java Code Tutorial, Beginner]].
+`JCardEngine` is designed as a testing utility for JavaCard applets, providing lightweight ephemeral JavaCard environment to run applet code on a traditional JVM and exchange APDU-s with it. It does this by simulating the JavaCard system classes (`JCSystem`, `GPSystem`) and taking care of applet initialization via your `Applet.install()` method. Cryptography is provided via Bouncy Castle. See [[Java Code Tutorial, Beginner]].
 
-It also comes with a command line utility `jcard` to fire up existing applet .cap files (that include Java .class files) and expose them via PC/SC adapter(s) to existing applications. See [[Command Line Tutorial]].
+It also comes as a command line utility `jcard` to quickly fire up existing applet .cap files (that include Java .class files) and expose them via PC/SC adapter(s) to existing applications. See [[Command Line Tutorial]].
 
-## JVM lifetime
-Both Oracle's simulator and standard JCardEngine assume that "card lifetime" is "process lifetime" - if the process dies, the card state is destroyed and a new simulator process (or simulator instance, in case of JCardEngine) starts with a fresh and clean card.
 
 ## Areas of focus for JCardEngine
 Issues with jcardsim and focus of the fork is split as follows:
