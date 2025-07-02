@@ -32,3 +32,7 @@ adapter = adapter.withATR(Hex.decode("XXYY")); // PC/SC driver will report XXYY 
 ## Accessing `Applet` instances
 
 You can fetch the applet instance for debugging purposes with `sim.getApplet(AID aid)`. If the applet was installed with `installExposedApplet()` public fields can be accessed directly. Otherwise just a proxy of the `Applet` class is returned.
+
+
+## Next steps
+Continue with [[Java Code Tutorial, Advanced]].
