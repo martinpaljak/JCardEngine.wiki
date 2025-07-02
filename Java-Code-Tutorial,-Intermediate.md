@@ -4,7 +4,7 @@
 Once you've created the simulator, pass in the necessary host (which default to `0.0.0.0` when listening and `127.0.0.1` when connecting) and port parameters.
 
 ```java
-VirtualCardEngine sim = new Simulator();
+VirtualCardEngine sim = JavaCardEngine.create();
 
 // Set up the virtual card as needed with sim.installApplet();
 
