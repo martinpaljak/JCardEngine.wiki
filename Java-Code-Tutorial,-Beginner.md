@@ -91,3 +91,6 @@ JavaCardEngine sim = new Simulator();
 CardTerminal terminal = CardTerminalSimulator.terminal(sim);
 Card card = terminal.connect("*");
 ```
+
+## Next steps
+Continue with [[Java Code Tutorial, Intermediate]].
