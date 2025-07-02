@@ -22,10 +22,10 @@ The dependency to use for your source project is still `com.github.martinpaljak:
 The command line utility `jcard` on the other hand includes all dependencies in the executable .jar.
 
 ### No "synthesized load files"
-jcardsim works on classpath level, so the notion of load files and modules makes little sense - all code is readily present in the classpath.
+JCardEngine works on classpath level, so the notion of load files and modules makes little sense - all code is readily present in the classpath.
 
 ### No hidden class loading
-Unlike original jcardsim, this version intends to be a compile-time toolkit. Any class loading should be done by the caller (as is done by `jcardsim` tool) and the API only takes classes as input. Simulator core does not deal with class loading based on name or .jar file.
+Unlike original jcardsim, this version intends to be a "compile-time" toolkit. Any class loading should be done by the caller (as is done by `jcard` tool) and the API only takes classes as input. Simulator core does not deal with class loading based on name or .jar file.
 
 ### Applet isolation by default
 Depending on the use case, the default isolation of applets into a single `JavaCardEngine` instance might be a good or bad feature. It assures that two instances of the same applet in two different JavaCardEngine-s don't interact on static field level, but also disallow introspection into small throwaway applet static fields. Use `JavaCardEngine.installExposedApplet()` to be able to introspect applet classes from tests instead of the default isolated behaviour of `JavaCardEngine.installApplet()`. Rule of thumb: if you do simple tests in the context of a single-use JVM, it should be safe to use the exposed methods.
@@ -33,7 +33,7 @@ Depending on the use case, the default isolation of applets into a single `JavaC
 ### No more `APDUScript`
 > "You shouldn't try to test website functionality by replaying PCAP files" _Martin P._
 
-Static script files hit a wall very fast with any non-trivial, non-"Hello, World!" applet. There are other tools to send static APDU-s to PC/SC readers once a virtual card has been set up, or the main use of jcardsim remains to be with (unit) tests, where APDU-s are dynamically generated (and verified) by actual Java code. 
+Static script files hit a wall very fast with any non-trivial, non-"Hello, World!" applet. There are other tools to send static APDU-s to PC/SC readers once a virtual card has been set up, or the main use of JCardEngine remains to be with (unit) tests, where APDU-s are dynamically generated (and verified) by actual Java code. 
 
 ### No (system) properties
 Old: config file with properties defining class names or AID-s that get converted to system properties or setting system properties with applet class names and AID-s directly
