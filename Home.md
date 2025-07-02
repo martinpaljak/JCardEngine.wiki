@@ -35,6 +35,8 @@ Issues with jcardsim and focus of the fork is split as follows:
   - ~~explicit composition of card (applets) vs indirect properties + instantiation~~
   - ~~command line tool (not unlike GlobalPlatformPro)~~
   - interfacing to Oracle Simulator from same framework
+- new features
+  - `GPSystem` support via GlobalPlatformPro
 
 
  
