@@ -16,10 +16,7 @@ The proxy classes do the minimal scaffolding necessary (with many crypto objects
 
 
 ## Threading and thread-safety
-Instances of Simulator are NOT thread-safe, and should only be handled from a single controlling thread. Connections to a simulator are thread-safe.
+Instances of `JavaCardEngine` are NOT designed to be thread-safe, and should only be handled from a single controlling thread. Connections to a `JavaCardEngine` are thread-safe.
 
 ## Composition over inheritance
-Most internal classes shall be final and promote composition instead. That mostly includes the core Simulator class and the now removed SimulatorRuntime.
-
-## Static fields in applets
-Care should be taken. JVM and class lifecycle matters, if you want to run a Simulator against a non-isolated class (accessing the shared class static fields during/after simulator run) use `Simulator.installExposedApplet()`
+Most internal classes shall be final and promote composition instead of inheritance as in jcardsim.
