@@ -34,5 +34,8 @@ adapter = adapter.withATR(Hex.decode("XXYY")); // PC/SC driver will report XXYY 
 You can fetch the applet instance for debugging purposes with `sim.getApplet(AID aid)`. If the applet was installed with `installExposedApplet()` public fields can be accessed directly. Otherwise just a proxy of the `Applet` class is returned.
 
 
+## Threading and thread-safety
+`JavaCardEngine` should NOT be used from multiple threads, EXCEPT when called via one of the `JavaCardEngine.connect()` methods, which are fully thread-safe.
+
 ## Next steps
 Continue with [[Java Code Tutorial, Advanced]].
