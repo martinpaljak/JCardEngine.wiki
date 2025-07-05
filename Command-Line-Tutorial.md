@@ -1,7 +1,7 @@
 # Not unlike GlobalPlatformPro
 
 ```
-% java -jar jcard.jar --help
+$ java -jar jcard.jar --help
 Non-option arguments:                              
 [File] -- path to .cap or .jar or classes directory
 
@@ -35,6 +35,8 @@ Option                          Description
 
 > [!NOTE]
 > The operating system column tells where the PC/SC adapter can be used. JCardEngine itself can run on any (local or remote) host.
+
+Using any of the `--vsmartcard*` options will enable the vsmartcard adapter with default parameters and specific override. Same for `--jcsdk*`.
 
 # Control interface
 By default `jcard` runs the applet in a mode where the card seems always connected to the reader, and the calling application can control card state by deciding whether to power off the card or not with `SCardDisconnect()` (or `Card.disconnect(boolean)` in Java). With `--control` the utility will install the epplet and wait for keypresses, and do the following:
