@@ -45,6 +45,9 @@ By default `jcard` runs the applet in a mode where the card seems always connect
 - toggle the "card connected" state when 'c' is pressed
 - quit the utility when 'q' or Esc is pressed
 
+## Selecting the protocol
+By default `T=0` is used (might change for `T=1`). To enforce the applet to see the interface as contactless, use `--protocol T=CL`
+
 ## Setting up `vsmartcard` on Linux
 - as per original instructions
 
