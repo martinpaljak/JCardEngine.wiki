@@ -36,6 +36,12 @@ Option                          Description
 > [!NOTE]
 > The operating system column tells where the PC/SC adapter can be used. JCardEngine itself can run on any (local or remote) host.
 
+## Control interface
+By default `jcard` runs the applet in a mode where the card seems always connected to the reader, and the calling application can control card state by deciding whether to power off the card or not with `SCardDisconnect()` (or `Card.disconnect(boolean)` in Java). With `--control` the utility will install the epplet and wait for keypresses, and do the following:
+- reset the card when 't' is pressed (emulating a fresh tap on a NFC reader)
+- toggle the "card connected" state when 'c' is pressed
+- quit the utility when 'q' or Esc is pressed
+
 ## Setting up `vsmartcard` on Linux
 - as per original instructions
 
