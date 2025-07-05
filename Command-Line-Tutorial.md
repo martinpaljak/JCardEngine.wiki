@@ -5,25 +5,26 @@
 Non-option arguments:                              
 [File] -- path to .cap or .jar or classes directory
 
-Option                          Description                                     
-------                          -----------                                     
--V, --version                   Show version                                    
---aid <String>                  Applet AID                                      
---applet <String>               Applet to install                               
---atr <String>                  ATR to use (hex) (default:                      
-                                  3B9F968131FE454F52434C2D4A43332E324750322E3323)
--h, --help                      Show this help                                  
---jcsdk                         Run a JCSDK server                              
---jcsdk-atr <String>            ATR to report                                   
---jcsdk-host <String>           host to listen on (default: 0.0.0.0)            
---jcsdk-port <Integer>          port to listen on (default: 9025)               
---jcsdk-protocol <String>       Protocol to use towards simulator (default: *)  
---params <String>               Installation parameters                         
---vsmartcard                    Run a VSmartCard client                         
---vsmartcard-atr <String>       VSmartCard ATR                                  
---vsmartcard-host <String>      VSmartCard host (default: 127.0.0.1)            
---vsmartcard-port <Integer>     VSmartCard port (default: 35963)                
---vsmartcard-protocol <String>  VSmartCard protocol (default: *)                
+Option                          Description                           
+------                          -----------                           
+-V, --version                   Show version                          
+--aid <String>                  Applet AID                            
+--applet <String>               Applet to install                     
+--atr <String>                  ATR to use (hex) (default: 3B80800101)
+-c, --control                   Start control interface               
+--exposed                       Use exposed mode                      
+-h, --help                      Show this help                        
+--jcsdk                         Run a JCSDK server                    
+--jcsdk-atr <String>            JCSDK ATR (default: 3B80800101)       
+--jcsdk-host <String>           JCSDK host (default: 0.0.0.0)         
+--jcsdk-port <Integer>          JCSDK port (default: 9025)            
+--jcsdk-protocol <String>       JCSDK protocol (default: *)           
+--params <String>               Installation parameters               
+--vsmartcard                    Run a VSmartCard client               
+--vsmartcard-atr <String>       VSmartCard ATR (default: 3B80800101)  
+--vsmartcard-host <String>      VSmartCard host (default: 127.0.0.1)  
+--vsmartcard-port <Integer>     VSmartCard port (default: 35963)      
+--vsmartcard-protocol <String>  VSmartCard protocol (default: *)              
 ```
 
 # Supported PC/SC adapters (clients)
@@ -67,3 +68,9 @@ https://docs.oracle.com/en/java/javacard/3.2/jcdksu/install-and-setup-pcsc-lite-
   - `java -jar jcard.jar --vsmartcard-host 192.168.100.47 build/applet.cap --aid 010203040506 --params 01020304`
 - Run a specific applet after loading classes to classpath
   - `java -jar jcard.jar simulator/target/classes --applet com.example.samples.SampleApplet --aid 010203040506 --params 01020304`
+- Run an applet from a .cap file, connecting it to local vsmartcard reader, with the URL converted into HEX for installation parameters, forcing the simulator into contactless mode and running the "control interface" (where pressing 't' triggers a tap and 'c' (dis)connects the virtual card from the virtual reader)
+
+        java -jar jcard.jar URLApplet_D2760000850101FF_63370a8e_2.2.2_jdk11.cap \
+        --vsmartcard-protocol T=CL \
+        --params `echo -n https://github.com/martinpaljak/jcardengine | xxd -ps -c 0` \
+        --control
