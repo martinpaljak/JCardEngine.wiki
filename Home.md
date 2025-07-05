@@ -38,6 +38,8 @@ Issues with jcardsim and focus of the fork is split as follows:
 - new features
   - `GPSystem` support via GlobalPlatformPro
 
+> [!NOTE]
+> JCardEngine is a fork/rewrite of [@licel/jcardsim](https://github.com/licel/jcardsim) from April 3, 2024 revision `aa60a02f042c18211e4d0f0aef75f27b0e5cf873`.
 
  
 
