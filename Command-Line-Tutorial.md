@@ -9,7 +9,7 @@ Option                          Description
 ------                          -----------                           
 -V, --version                   Show version                          
 --aid <String>                  Applet AID                            
---applet <String>               Applet to install                     
+--applet <String>               Applet class to install               
 --atr <String>                  ATR to use (hex) (default: 3B80800101)
 -c, --control                   Start control interface               
 -h, --help                      Show this help                        
@@ -19,11 +19,12 @@ Option                          Description
 --jcsdk-port <Integer>          JCSDK port (default: 9025)            
 --jcsdk-protocol <String>       JCSDK protocol (default: *)           
 --params <String>               Installation parameters               
+--protocol <String>             Protocol to use (default: T=1)        
 --vsmartcard                    Run a VSmartCard client               
 --vsmartcard-atr <String>       VSmartCard ATR (default: 3B80800101)  
 --vsmartcard-host <String>      VSmartCard host (default: 127.0.0.1)  
 --vsmartcard-port <Integer>     VSmartCard port (default: 35963)      
---vsmartcard-protocol <String>  VSmartCard protocol (default: *)              
+--vsmartcard-protocol <String>  VSmartCard protocol (default: *)             
 ```
 
 # Supported PC/SC adapters
