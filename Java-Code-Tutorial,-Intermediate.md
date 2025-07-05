@@ -38,7 +38,9 @@ You can fetch the applet instance for debugging purposes with `sim.getApplet(AID
 
 
 ## Threading and thread-safety
-`JavaCardEngine` should NOT be used from multiple threads, EXCEPT when called via one of the `JavaCardEngine.connect()` methods, which are fully thread-safe.
+- `JavaCardEngine` (installing/deleting applets etc) should NOT be used from multiple threads, but only from the thread that called `JavaCardEngine.create()`
+- Accessing a single `JavaCardEngine` concurrently from multiple threads via acquired `EngineSession` objects via `.connect()` methods is thread-safe
+- Like a real Java Card, `JavaCardEngine` is in essence a single-threaded resource
 
 ## Next steps
 Continue with [[Java Code Tutorial, Advanced]].
