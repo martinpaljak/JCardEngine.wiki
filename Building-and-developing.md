@@ -3,6 +3,7 @@
   - NOTE: minimal JDK MAY be changed to 17 in future, to be in sync with https://github.com/martinpaljak/ant-javacard/wiki/JavaCard-SDK-and-JDK-version-compatibility
 - `git clone --recursive https://github.com/martinpaljak/jcardengine`
 - `cd jcardengine && ./mvnw initialize && ./mvnw verify`
+- use `tool/target/jcard.jar`
 
 > [!NOTE]
 > the main branch (for now) is `next`, from what snapshots are built and PR-s should be made against.
