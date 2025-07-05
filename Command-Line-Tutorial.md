@@ -12,7 +12,6 @@ Option                          Description
 --applet <String>               Applet to install                     
 --atr <String>                  ATR to use (hex) (default: 3B80800101)
 -c, --control                   Start control interface               
---exposed                       Use exposed mode                      
 -h, --help                      Show this help                        
 --jcsdk                         Run a JCSDK server                    
 --jcsdk-atr <String>            JCSDK ATR (default: 3B80800101)       
