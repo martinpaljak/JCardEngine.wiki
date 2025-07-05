@@ -27,6 +27,9 @@ adapter = adapter.withProtocol("T=CL"); // Applets will see all APDU-s as from c
 
 adapter = adapter.withATR(Hex.decode("XXYY")); // PC/SC driver will report XXYY as ATR to applications
 
+adapter = adapter.withHost("192.168.100.1"); // Override the default host (either 0.0.0.0 or 127.0.0.1)
+
+adapter = adapter.withPort(38712); // Override the default port
 ```
 
 ## Accessing `Applet` instances
