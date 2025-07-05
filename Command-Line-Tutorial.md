@@ -27,13 +27,15 @@ Option                          Description
 --vsmartcard-protocol <String>  VSmartCard protocol (default: *)              
 ```
 
-# Supported PC/SC adapters (clients)
+# Supported PC/SC adapters
 
 |  Adapter     | Windows | macOS | Linux |
 |:-------------|:--------|:------|:------|
 | `vsmartcard` | yes     | yes   | yes   |
 | Oracle JavaCard SDK | N/A | N/A | yes  |
 
+> [!NOTE]
+> The operating system column tells where the PC/SC adapter can be used. JCardEngine itself can run on any (local or remote) host.
 
 ## Setting up `vsmartcard` on Linux
 - as per original instructions
