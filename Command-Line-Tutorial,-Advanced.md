@@ -6,7 +6,7 @@ If you have configured VSmartCard on your host, you can use `jcard` to connect t
     java -jar jcard.jar --passthrough-host 192.168.100.23
 
 ## Running Oracle Java Card Simulator on Linux
-- unpack the distribution to ~/jcsdksim, and set $JC_HOME_SIMULATOR
+- Assumes the setup was already done as explained in [[Command Line Tutorial, Beginner]]
 
 ```shell
 # Export necessary variables
