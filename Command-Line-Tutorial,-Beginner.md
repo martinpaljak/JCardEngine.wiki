@@ -87,3 +87,6 @@ https://docs.oracle.com/en/java/javacard/3.2/jcdksu/install-and-setup-pcsc-lite-
         --vsmartcard-protocol T=CL \
         --params `echo -n https://github.com/martinpaljak/jcardengine | xxd -ps -c 0` \
         --control
+
+# Next steps
+See [[Command Line Tutorial, Advanced]].
