@@ -95,9 +95,7 @@ sudo systemctl restart pcscd
 
 ```
 
-
-
-https://docs.oracle.com/en/java/javacard/3.2/jcdksu/install-and-setup-pcsc-lite-and-ifd-handler.html
+Read the upstream instructions at https://docs.oracle.com/en/java/javacard/3.2/jcdksu/install-and-setup-pcsc-lite-and-ifd-handler.html
 
 # Examples
 
