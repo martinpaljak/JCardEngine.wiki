@@ -68,6 +68,32 @@ As per original instructions:
 - validate that there is just ONE BiXVReader with `mmc devmgmt.msc` under Smart Card Readers. If you tried installing before having the certificate in place, there would be non-functional items there. Remove all and install again (assuming you have installed the certificate)
 
 ## Setting up Oracle JavaCard SDK PC/SC driver on Linux
+With Debian and derivatives:
+
+```shell
+# Add support for i386
+sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install libc6-i386
+
+# Assumed to be present already ;)
+sudo apt install pcscd
+
+# Extract the distribution and set up variables
+mkdir -p ~/jcsdksim && tar -C ~/jcsdksim -xzvf ~/Downloads/java_card_devkit_simulator-linux-bin-v25.0-b_474-23-APR-2025.tar.gz
+export JC_HOME_SIMULATOR=$HOME/jcsdksim
+
+# Configure reader.conf.d
+sudo tee /etc/reader.conf.d/jcsdk <<EOF
+FRIENDLYNAME "Oracle JC"
+DEVICENAME 127.0.0.1:9025
+LIBPATH ${JC_HOME_SIMULATOR}/drivers/IFDHandler/libjcsdkifdh.so 
+EOF
+
+# reload pcscd
+sudo systemctl restart pcscd
+
+```
+
+
 
 https://docs.oracle.com/en/java/javacard/3.2/jcdksu/install-and-setup-pcsc-lite-and-ifd-handler.html
 
