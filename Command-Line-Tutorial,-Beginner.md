@@ -49,9 +49,11 @@ By default `jcard` runs the applet in a mode where the card seems always connect
 By default `T=0` is used (might change for `T=1`). To enforce the applet to see the interface as contactless (type A), use `--protocol T=CL`
 
 ## Setting up `vsmartcard` on Linux
-- as per original instructions
+- as per original instructions at http://frankmorgner.github.io/vsmartcard/virtualsmartcard/README.html#installation-on-linux-unix-and-similar
 
 ## Setting up `vsmartcard` on macOS
+- http://frankmorgner.github.io/vsmartcard/virtualsmartcard/README.html#building-and-installing-vpcd-on-mac-os-x
+
 ```
 brew install autoconf automake libtool help2man
 git clone --recursive git@github.com:frankmorgner/vsmartcard
