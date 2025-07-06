@@ -17,7 +17,7 @@ export OPENSSL_MODULES=$JC_HOME_SIMULATOR/runtime/bin
 # Configure simulator with default keys for GPPro
 java -jar $JC_HOME_SIMULATOR/tools/Configurator.jar \
 -binary $JC_HOME_SIMULATOR/runtime/bin/jcsl \
--force -check -verbose \
+-force -verbose \
 -SCP-keyset 30 404142434445464748494a4b4c4d4e4f 404142434445464748494a4b4c4d4e4f 404142434445464748494a4b4c4d4e4f
 ```
 
