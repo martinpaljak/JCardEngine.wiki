@@ -1,7 +1,7 @@
 Missing:
 - JC3.0.5
   - Util.arrayFill
-  - SensitiveResult
+  - SensitiveResult, SensitiveArrays
   - *OneShot
   - OwnerPINx, OwnerPINBuilder, OwnerPINxWithPredecrement
   - FW (maybe not), previousContextAID
