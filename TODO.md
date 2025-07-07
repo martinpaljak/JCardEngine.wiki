@@ -1,3 +1,15 @@
+Missing:
+- JC3.0.5
+  - Util.arrayFill
+  - SensitiveResult
+  - *OneShot
+  - OwnerPINx, OwnerPINBuilder, OwnerPINxWithPredecrement
+  - FW (maybe not), previousContextAID
+- GPSystem
+  - SCP03
+  - GPRegistryEntry
+
+
 Other noteworthy forks:
 - https://github.com/ph4r05/jcardsim
 - https://github.com/koh-osug/jcardsim
