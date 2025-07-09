@@ -6,8 +6,9 @@ Missing:
   - OwnerPINx, OwnerPINBuilder, OwnerPINxWithPredecrement
   - FW (maybe not), previousContextAID
 - GPSystem
-  - SCP03
+  - ~~SCP03~~
   - GPRegistryEntry
+  - states and privileges
 
 
 Other noteworthy forks:
