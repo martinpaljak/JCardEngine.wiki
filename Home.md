@@ -1,6 +1,6 @@
 # Welcome!
 
-`JCardEngine` is designed as a rapid testing utility and development aid for JavaCard applets, providing lightweight ephemeral JavaCard environments to run applet code on a traditional JVM and exchange APDU-s with it. It does this by simulating (mocking) the JavaCard framework packages (`javacard*.framework.*`) and system classes (`JCSystem`, `GPSystem` etc) and taking care of applet initialization and registration via your `Applet.install()` method. Cryptography is provided via Bouncy Castle. See [[Java Code Tutorial, Beginner]].
+`JCardEngine` is designed as a rapid development and testing aid for JavaCard applets, providing lightweight ephemeral JavaCard environments to run applet code on a traditional JVM and exchange APDU-s with it. It does this by simulating (mocking) the JavaCard framework packages (`javacard*.framework.*`) and system classes (`JCSystem`, `GPSystem` etc) and taking care of applet initialization and registration via your `Applet.install()` method. Cryptography is provided via Bouncy Castle. See [[Java Code Tutorial, Beginner]].
 
 It also comes as a command line utility `jcard.jar` to quickly fire up existing applet .cap files (that include Java .class files, do not use `strip="true"` with [ant-javacard](https://github.com/martinpaljak/ant-javacard)) and expose them via PC/SC adapter(s) to existing applications. See [[Command Line Tutorial, Beginner]].
 
