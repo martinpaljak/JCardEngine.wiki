@@ -30,7 +30,7 @@ Notes:
 ## Areas of focus for JCardEngine
 Issues with jcardsim and focus of the fork is split as follows:
 - "core" and platform correctness
-  - JC API revision conformance (transient keys, OneShot etc)
+  - JC API revision conformance (transient keys, ~~OneShot~~ etc)
   - ~~internal structures and interfaces (not visible to users)~~
   - ~~build scaffolding (Maven, ASM, GHA, repo etc)~~
   - ~~threading assumptions~~
