@@ -1,15 +1,19 @@
 Missing:
 - JC3.0.5
-  - Util.arrayFill
-  - SensitiveResult, SensitiveArrays
-  - *OneShot
+  - ~~Util.arrayFill~~
+  - SensitiveResult (tracking API where to set), SensitiveArrays
+  - ~~OneShot~~
   - OwnerPINx, OwnerPINBuilder, OwnerPINxWithPredecrement
   - FW (maybe not), previousContextAID
 - GPSystem
   - ~~SCP03~~
-  - GPRegistryEntry
+  - ~~GPRegistryEntry~~
   - states and privileges
 
+System:
+- remove reflection in APDU, by having a CurrentAPDU bound to simulator where state is kept, just proxy from APDUProxy to CurrentAPDU
+- fix the flexible instantiation of signatures
+- replace applets map with GPRegistry
 
 Other noteworthy forks:
 - https://github.com/ph4r05/jcardsim
