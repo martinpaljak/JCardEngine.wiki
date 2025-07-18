@@ -11,7 +11,7 @@ Missing:
   - states and privileges
 
 System:
-- remove reflection in APDU, by having a CurrentAPDU bound to simulator where state is kept, just proxy from APDUProxy to CurrentAPDU
+- ~~remove reflection in APDU, by having a CurrentAPDU bound to simulator where state is kept, just proxy from APDUProxy to CurrentAPDU~~
 - fix the flexible instantiation of signatures
 - replace applets map with GPRegistry
 
