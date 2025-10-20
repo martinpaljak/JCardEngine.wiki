@@ -1,6 +1,6 @@
 # Getting the source and building
-- LTS JDK 11, 17 or 21
-  - NOTE: minimal JDK MAY be changed to 17 in future, to be in sync with https://github.com/martinpaljak/ant-javacard/wiki/JavaCard-SDK-and-JDK-version-compatibility
+- LTS JDK 17, 21 or 25
+  - Somewhat in sync with https://github.com/martinpaljak/ant-javacard/wiki/JavaCard-SDK-and-JDK-version-compatibility
 - `git clone --recursive https://github.com/martinpaljak/jcardengine`
 - `cd jcardengine && ./mvnw initialize && ./mvnw verify`
 - use `tool/target/jcard.jar`
