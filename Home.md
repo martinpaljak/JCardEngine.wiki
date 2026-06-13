@@ -20,6 +20,7 @@ It also comes as a command line utility `jcard.jar` to quickly fire up existing 
 | code coverage for applets | yes, jacoco | no | |
 | PC/SC interface | yes* | yes, on Linux | via [vsmartcard](https://github.com/frankmorgner/vsmartcard) |
 | `javax.smartcardio` | yes | yes | |
+| Global Platform contactless | yes | no | |
 | architecture | any* | x86 | pure Java |
 | open source | yes | no | Apache 2.0 license |
 
