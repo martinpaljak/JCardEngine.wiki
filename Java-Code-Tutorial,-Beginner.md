@@ -28,7 +28,7 @@
 JavaCardEngine sim = JavaCardEngine.create();
 
 AID aid = AIDUtil.create("010203040506");
-byte[] install_parameters = Hex.decode("01020304")
+byte[] install_parameters = Hex.decode("01020304");
 
 // Create applet instance
 sim.installApplet(aid, YourApplet.class, install_parameters);
