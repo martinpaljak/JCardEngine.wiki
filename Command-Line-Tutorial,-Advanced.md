@@ -5,6 +5,8 @@ If you have configured VSmartCard on your host, you can use `jcard` to connect t
 
     java -jar jcard.jar --passthrough-host 192.168.100.23
 
+This connects the Oracle Java Card Simulator running on 192.168.100.23 to your local `vsmartcard` running and listening on `localhost`.
+
 ## Running Oracle Java Card Simulator on Linux
 - Assumes the setup was already done as explained in [[Command Line Tutorial, Beginner]]
 
