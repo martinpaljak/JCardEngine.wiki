@@ -33,5 +33,5 @@ $JC_HOME_SIMULATOR/runtime/bin/jcsl
 > Run the simulator from `screen` or `tmux` to keep it running.
 
 > [!NOTE]
-> Make sure that firewalls don't block connecting from remote hosts to simulator (`ufw allow 9025/tcp`) or tunnel traffic with SSH (`ssh -L 9025:127.0.0.1:9025 you@your.host`)
+> Make sure that firewalls don't block connecting from remote hosts to simulator (`ufw allow 9025/tcp`) or tunnel traffic with SSH (`ssh -L 9025:127.0.0.1:9025 you@your.host` and then `--passthrough 127.0.0.1`)
 
