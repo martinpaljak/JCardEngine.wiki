@@ -6,19 +6,19 @@
 <repositories>
     <repository>
         <id>javacard-pro</id>
-        <url>https://mvn.javacard.pro/maven/</url>
+        <url>https://mvn.javacard.pro/public/</url>
     </repository>
     <!-- for SNAPSHOT version -->
      <repository>
          <id>javacard-pro-snapshots</id>
-         <url>https://mvn.javacard.pro/maven/SNAPSHOTS/</url>  
+         <url>https://mvn.javacard.pro/public-snapshots/</url>  
      </repository>
 </repositories>
 
 <dependency>
-    <groupId>com.github.martinpaljak</groupId>
+    <groupId>pro.javacard</groupId>
     <artifactId>jcardengine</artifactId>
-    <version>25.06.30-SNAPSHOT</version>
+    <version>26.08.31-SNAPSHOT</version>
 </dependency>
 ```
 ## Installing applets
